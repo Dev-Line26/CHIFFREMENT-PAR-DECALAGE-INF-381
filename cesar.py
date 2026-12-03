@@ -1,5 +1,5 @@
 from collections import Counter
-
+"""fonction qui permet de decaler chaque lettre ASCII de k positions (modulo 26)"""
 def decaler(texte, k):
     resultat = []
     for c in texte:
@@ -39,6 +39,7 @@ def menu():
        
         if choix in {"1","2"}:
             try:
+                texte = input("Texte : ")
                 k=int(input("cle (entier): "))
             except ValueError:
                 print("La cle doit etre un entier.")
@@ -46,9 +47,11 @@ def menu():
             
             print("Resultat:", (chiffrer if choix == "1" else dechiffrer)(texte , k))
         elif choix == "3":
+            texte = input("Texte : ")
             for k, t in force_brute(texte):
                 print(f"k={k:2d} : {t}")
         else:
+            texte = input("Texte : ")
             k= cle_par_frequence(texte)
             if k is None:
                 print("Aucune lettre a analyser.")
